@@ -17,9 +17,9 @@ OpenStreetMap Wiki Map Features page.
 List tags associated with a feature
 }
 \details{
-The list covers tags documented on the Map Features page. Use
-\code{\link[=add_osm_features]{add_osm_features()}} to query key-value pairs directly, including tags
-beyond that list.
+The table covers tags documented on the Map Features page. Other
+tags beyond that exists in the OpenStreetMap data base and can be used in
+\code{\link[=add_osm_features]{add_osm_features()}} to query key-value.
 }
 \note{
 requires internet access
@@ -28,8 +28,6 @@ requires internet access
 \dontrun{
 available_tags ("aerialway")
 }
-query <- opq (bbox = c (0, 0, 1, 1))
-add_osm_features (query, features = c (amenity = "marae"))
 }
 \references{
 \url{https://wiki.openstreetmap.org/wiki/Map_Features}
