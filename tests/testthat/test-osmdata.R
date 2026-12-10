@@ -276,15 +276,15 @@ test_that ("make_query", {
         f <- tempfile (fileext = ".osm")
         with_mock_dir ("mock_osm_xml", {
             doc <- osmdata_xml (qry)
-            expect_true (is (doc, "xml_document"))
             expect_silent (doc2 <- osmdata_xml (qry, filename = f))
-            expect_equal (doc, doc2)
         })
+        expect_s3_class (doc, "xml_document")
+        expect_equal (doc, doc2)
         expect_identical (
             as.character (xml2::read_xml (f)),
             as.character (xml2::read_xml (test_path ("fixtures", "osm-highway.osm")))
         )
-        unlink (f)
+        file.remove (f)
     }
 })
 
@@ -362,30 +362,49 @@ test_that ("query-no-quiet", {
             "Issuing query to Overpass API"
         )
     })
+    expect_s3_class (x, "xml_document")
     with_mock_dir ("mock_osm_xml", {
         expect_message (
             expect_warning (x <- osmdata_sp (qry, quiet = FALSE), "Deprecated"),
             "Issuing query to Overpass API"
         )
     })
+    expect_s3_class (x, "osmdata")
+    expect_named (
+        x,
+        c (
+            "bbox", "overpass_call", "meta", "osm_points", "osm_lines",
+            "osm_polygons", "osm_multilines", "osm_multipolygons"
+        )
+    )
     with_mock_dir ("mock_osm_xml", {
         expect_message (
             x <- osmdata_sf (qry, quiet = FALSE),
             "Issuing query to Overpass API"
         )
     })
+    expect_s3_class (x, "osmdata")
+    expect_named (
+        x,
+        c (
+            "bbox", "overpass_call", "meta", "osm_points", "osm_lines",
+            "osm_polygons", "osm_multilines", "osm_multipolygons"
+        )
+    )
     with_mock_dir ("mock_osm_xml", {
         expect_message (
             x <- osmdata_sc (qry, quiet = FALSE),
             "Issuing query to Overpass API"
         )
     })
+    expect_s3_class (x, c ("SC", "osmdata_sc"))
     with_mock_dir ("mock_osm_xml", {
         expect_message (
             x <- osmdata_data_frame (qry, quiet = FALSE),
             "Issuing query to Overpass API"
         )
     })
+    expect_s3_class (x, "data.frame")
 })
 
 test_that ("user agent", {
