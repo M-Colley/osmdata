@@ -284,7 +284,7 @@ test_that ("make_query", {
             as.character (xml2::read_xml (f)),
             as.character (xml2::read_xml (test_path ("fixtures", "osm-highway.osm")))
         )
-        file.remove (f)
+        unlink (f)
     }
 })
 
