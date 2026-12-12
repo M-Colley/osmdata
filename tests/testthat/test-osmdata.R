@@ -274,6 +274,7 @@ test_that ("make_query", {
         )
     } else {
         f <- tempfile (fileext = ".osm")
+        on.exit (unlink (f), add = TRUE)
         with_mock_dir ("mock_osm_xml", {
             doc <- osmdata_xml (qry)
             expect_silent (doc2 <- osmdata_xml (qry, filename = f))
@@ -284,7 +285,6 @@ test_that ("make_query", {
             as.character (xml2::read_xml (f)),
             as.character (xml2::read_xml (test_path ("fixtures", "osm-highway.osm")))
         )
-        unlink (f)
     }
 })
 
