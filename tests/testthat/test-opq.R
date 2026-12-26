@@ -522,6 +522,14 @@ test_that ("opq_around", {
     expect_true (!identical (x_key, x_key_val))
     expect_true (grepl ("key", x_key_val))
     expect_true (grepl ("val", x_key_val))
+
+    # keys and values are quoted, unless they already are
+    q <- opq_around (lon, lat, key = "addr:street", value = "High Street")
+    expect_match (q, '["addr:street"="High Street"];', fixed = TRUE)
+    q <- opq_around (lon, lat, key = '"addr:street"', value = "'High Street'")
+    expect_match (q, "[\"addr:street\"='High Street'];", fixed = TRUE)
+    q <- opq_around (lon, lat, key = "!name")
+    expect_match (q, '[!"name"];', fixed = TRUE)
 })
 
 test_that ("opq_csv", {

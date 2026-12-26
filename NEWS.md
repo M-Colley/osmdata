@@ -3,6 +3,7 @@
 ## Minor changes
 
 - Fix bug in extraction that presumed overpass data only (#434)
+- Quote `key` and `value` in `opq_around()` queries, so that tags such as `addr:street` or `High Street` give valid queries
 
 # osmdata 0.4.1
 

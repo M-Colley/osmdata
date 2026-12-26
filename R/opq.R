@@ -897,12 +897,17 @@ opq_around <- function (lon, lat, radius = 15,
     prefix <- paste0 ("[out:xml][timeout:", timeout, "];(")
     suffix <- ");\n(._;>;);\nout;"
 
+    # Overpass QL needs quotes around keys and values with spaces, colons, and
+    # so on. Strings which are already quoted are kept, as is a leading "!".
+    quote_tag <- function (x) {
+        ifelse (grepl ("^!?[\"']", x), x, sub ("^(!?)(.*)$", "\\1\"\\2\"", x))
+    }
     kv <- NULL
     if (!is.null (key)) {
         if (!is.null (value)) {
-            kv <- paste0 ("[", key, "=", value, "]")
+            kv <- paste0 ("[", quote_tag (key), "=", quote_tag (value), "]")
         } else {
-            kv <- paste0 ("[", key, "]")
+            kv <- paste0 ("[", quote_tag (key), "]")
         }
     }
 
